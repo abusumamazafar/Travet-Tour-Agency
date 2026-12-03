@@ -65,7 +65,7 @@ export function Header() {
           scrolled ? 'glass-nav-scrolled' : 'glass-nav-hero'
         }`}
       >
-        <div className="h-16 px-4 sm:px-6 flex items-center justify-between gap-4 lg:gap-8">
+        <div className="h-[72px] px-4 sm:px-6 flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Single-element Brand Wordmark */}
           <Link
             to="/"

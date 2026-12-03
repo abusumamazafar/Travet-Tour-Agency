@@ -1,34 +1,31 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
-  Briefcase,
   Building2,
   Bus,
   Check,
-  ChevronLeft,
-  ChevronRight,
+  Clock,
   Compass,
   FileCheck2,
+  FileText,
   Handshake,
   Headphones,
   HeartHandshake,
+  Hotel,
   MapPin,
   MessageCircle,
   Plane,
   ShieldCheck,
   Sparkles,
-  Star,
 } from 'lucide-react';
-import { FaqAccordion } from '../components/FaqAccordion.tsx';
 import { QuickInquiryWidget } from '../components/QuickInquiryWidget.tsx';
 import { SeoHead } from '../components/SeoHead.tsx';
 import { ServiceVisual } from '../components/ServiceVisual.tsx';
 import { SmartImage } from '../components/SmartImage.tsx';
 import { useCms } from '../context/CmsContext.tsx';
 import { IMAGE_PATHS } from '../data/defaultCms.ts';
-import { HOME_FAQS } from '../data/faqs.ts';
 
 const WHY_CHOOSE_ITEMS = [
   {
@@ -91,25 +88,89 @@ const BOOKING_STEPS = [
   },
 ];
 
+const HERO_SLIDES = [
+  {
+    src: IMAGE_PATHS.heroHaram,
+    alt: 'Panoramic view of Masjid al-Haram and the Holy Kaaba in Makkah at twilight',
+    caption: 'Masjid al-Haram · Makkah Mukarramah',
+  },
+  {
+    src: IMAGE_PATHS.madinahDome,
+    alt: 'Masjid an-Nabawi courtyard umbrellas and the Green Dome in Madinah at dawn',
+    caption: 'Masjid an-Nabawi · Madinah Munawwarah',
+  },
+  {
+    src: IMAGE_PATHS.sunsetHaram,
+    alt: 'Masjid al-Haram in Makkah illuminated under a golden sunset sky',
+    caption: 'Umrah & Hajj · Sacred Journeys',
+  },
+  {
+    src: IMAGE_PATHS.makkahHotel,
+    alt: 'Luxury hotel suite overlooking Masjid al-Haram in Makkah',
+    caption: 'Haramain Hospitality · Hotel Reservations',
+  },
+  {
+    src: IMAGE_PATHS.transportFleet,
+    alt: 'Executive passenger van and tour coach for pilgrim ground transfers',
+    caption: 'Pilgrim Transport · Makkah & Madinah Transfers',
+  },
+];
+
+const ALL_INCLUSIVE_SERVICES = [
+  {
+    icon: FileCheck2,
+    title: 'Visa Assistance',
+    description: 'Hassle-free Umrah and hajj visa processing',
+    to: '/umrah-visa',
+  },
+  {
+    icon: Plane,
+    title: 'Flights',
+    description: 'Affordable fares with top airlines worldwide.',
+    to: '/air-ticketing',
+  },
+  {
+    icon: Hotel,
+    title: 'Hotels',
+    description: 'Handpicked hotels close to Haram with comfort.',
+    to: '/hotel-reservations',
+  },
+  {
+    icon: Bus,
+    title: 'Transport',
+    description: 'Reliable transport in Saudi Arabia with 24/7 support.',
+    to: '/pilgrim-transportation',
+  },
+  {
+    icon: MapPin,
+    title: 'Ziyarat Tours',
+    description: 'Guided tours to historic Islamic landmarks.',
+    to: '/pilgrim-transportation',
+  },
+  {
+    icon: FileText,
+    title: 'Travel Insurance',
+    description: 'Comprehensive coverage for peace of mind.',
+    to: '/umrah-visa',
+  },
+  {
+    icon: Clock,
+    title: '24/7 Support',
+    description: 'On-ground team available around the clock.',
+    to: '/contact',
+  },
+];
+
 export function HomePage() {
   const { cms, buildWhatsAppUrl } = useCms();
-  const [testimonialIndex, setTestimonialIndex] = useState(0);
+  const [heroSlideIndex, setHeroSlideIndex] = useState(0);
 
-  const testimonials = cms.testimonials;
-  const activeTestimonial = testimonials[testimonialIndex % Math.max(testimonials.length, 1)];
-
-  const homeFaqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: HOME_FAQS.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  };
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setHeroSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 2000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   return (
     <main>
@@ -117,20 +178,36 @@ export function HomePage() {
         title="Karwan e Hermain Travels & Tours | Umrah, Hajj & Travel Pakistan"
         description="Umrah packages from Lahore, Karachi & Islamabad, Hajj services, visa processing, Makkah & Madinah hotels, air ticketing, pilgrim transport & B2B agent partnerships."
         canonicalPath="/"
-        jsonLd={homeFaqSchema}
       />
 
       {/* SECTION 1: HERO SECTION */}
-      <section className="relative min-h-[680px] lg:min-h-[780px] flex items-center pt-28 pb-24 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#0B1730]">
+      <section
+        aria-roledescription="carousel"
+        aria-label="Sacred journey highlights"
+        className="relative min-h-[700px] lg:min-h-[800px] flex items-center pt-28 pb-24 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#0B1730]"
+      >
         <div className="absolute inset-0">
-          <SmartImage
-            src={IMAGE_PATHS.heroHaram}
-            alt="Panoramic view of Masjid al-Haram and the Holy Kaaba in Makkah"
-            loading="eager"
-            className="w-full h-full object-cover object-center"
-          />
+          {HERO_SLIDES.map((slide, idx) => {
+            const isActive = idx === heroSlideIndex;
+            return (
+              <div
+                key={slide.src}
+                aria-hidden={!isActive}
+                className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-out ${
+                  isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
+                }`}
+              >
+                <SmartImage
+                  src={slide.src}
+                  alt={slide.alt}
+                  loading="eager"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+            );
+          })}
           <div
-            className="absolute inset-0 bg-gradient-to-br from-[#064E3B]/80 via-[#0B1730]/70 to-[#0B1730]/85"
+            className="absolute inset-0 bg-gradient-to-br from-[#064E3B]/78 via-[#0B1730]/68 to-[#0B1730]/85"
             aria-hidden="true"
           />
         </div>
@@ -140,12 +217,22 @@ export function HomePage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-3xl rounded-3xl glass-panel-dark p-6 sm:p-10 lg:p-12 text-[#F8FAFC]"
+            className="max-w-3xl rounded-3xl glass-panel-dark p-6 sm:p-10 lg:p-11 text-[#F8FAFC]"
           >
-            <p className="text-xs sm:text-sm font-medium text-[#D6AD60] mb-3">
-              Karwan e Hermain Travels &amp; Tours · {cms.contactInfo.tagline}
-            </p>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[58px] font-semibold text-white leading-[1.08] tracking-tight headline-balance">
+            <div className="flex flex-wrap items-center gap-4 mb-6">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/95 p-2.5 ring-2 ring-[#D6AD60]/80 shadow-xl shrink-0 flex items-center justify-center">
+                <img
+                  src="/assets/aistudio/12_475a68ff.png"
+                  alt="KHT Official Logo"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <p className="text-xs sm:text-sm font-medium text-[#D6AD60]">
+                {cms.contactInfo.tagline}
+              </p>
+            </div>
+
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-semibold text-white leading-[1.08] tracking-tight headline-balance">
               Begin Your Sacred Journey with Confidence
             </h1>
             <p className="mt-5 text-sm sm:text-base lg:text-[17px] leading-relaxed text-[#F8FAFC]/88 max-w-2xl">
@@ -194,6 +281,41 @@ export function HomePage() {
 
       {/* SECTION 2: QUICK INQUIRY / BOOKING WIDGET */}
       <QuickInquiryWidget />
+
+      {/* ALL INCLUSIVE SERVICES STRIP */}
+      <section aria-labelledby="all-inclusive-heading" className="pt-16 pb-6 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC]">
+        <div className="max-w-[1320px] mx-auto rounded-3xl glass-card-light px-4 sm:px-6 py-10 sm:py-12">
+          <h2
+            id="all-inclusive-heading"
+            className="font-display text-3xl sm:text-4xl font-semibold text-[#0B1730] text-center mb-10 headline-balance"
+          >
+            All Inclusive Services
+          </h2>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 divide-y sm:divide-y-0 lg:divide-x divide-[#0B1730]/12">
+            {ALL_INCLUSIVE_SERVICES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.title}
+                  to={item.to}
+                  className="group flex flex-col items-center text-center px-3.5 py-4 hover:bg-[#064E3B]/[0.03] rounded-xl lg:rounded-none transition-colors"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-[#064E3B]/10 text-[#064E3B] group-hover:bg-[#064E3B] group-hover:text-[#D6AD60] flex items-center justify-center mb-3.5 transition-colors">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-sm font-semibold text-[#0B1730] group-hover:text-[#064E3B] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#0B1730]/70">
+                    {item.description}
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* SECTION 3: WHY CHOOSE US */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC]">
@@ -250,16 +372,14 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {cms.services.map((service, idx) => {
-              const isWide = idx === 6;
-              return (
+            {cms.services
+              .filter((service) => service.slug !== 'b2b-partnership')
+              .map((service, idx) => (
                 <article
                   key={service.id}
-                  className={`rounded-3xl glass-panel-dark overflow-hidden flex flex-col ${
-                    isWide ? 'md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-12' : ''
-                  }`}
+                  className="rounded-3xl glass-panel-dark overflow-hidden flex flex-col"
                 >
-                  <div className={isWide ? 'lg:col-span-5 h-64 lg:h-full' : 'h-52'}>
+                  <div className="h-52">
                     <ServiceVisual
                       imageUrl={service.imageUrl}
                       alt={service.title}
@@ -267,11 +387,7 @@ export function HomePage() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div
-                    className={`p-6 sm:p-7 flex flex-col justify-between ${
-                      isWide ? 'lg:col-span-7 lg:p-9' : 'flex-1'
-                    }`}
-                  >
+                  <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
                     <div>
                       <p className="text-xs text-[#D6AD60] font-medium mb-1">
                         0{idx + 1}. {service.shortTitle}
@@ -282,11 +398,7 @@ export function HomePage() {
                       <p className="mt-2.5 text-sm leading-relaxed text-[#F8FAFC]/80">
                         {service.description}
                       </p>
-                      <ul
-                        className={`mt-4 grid gap-1.5 text-xs text-[#F8FAFC]/85 ${
-                          isWide ? 'sm:grid-cols-2' : 'grid-cols-1'
-                        }`}
-                      >
+                      <ul className="mt-4 grid grid-cols-1 gap-1.5 text-xs text-[#F8FAFC]/85">
                         {service.features.map((feat) => (
                           <li key={feat} className="flex items-start gap-2">
                             <Check
@@ -321,8 +433,7 @@ export function HomePage() {
                     </div>
                   </div>
                 </article>
-              );
-            })}
+              ))}
           </div>
         </div>
       </section>
@@ -559,163 +670,6 @@ export function HomePage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* SECTION 8: B2B PARTNERSHIP PROMOTION */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#064E3B] via-[#064E3B] to-[#0B1730] text-[#F8FAFC]">
-        <div className="max-w-[1240px] mx-auto rounded-3xl glass-panel-emerald p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#D6AD60]">
-              <Briefcase className="w-4 h-4" aria-hidden="true" />
-              <span>B2B Travel Agent Network · Pakistan</span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white headline-balance">
-              Grow Your Travel Business with Karwan e Hermain
-            </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-[#F8FAFC]/85">
-              Are you a travel agent or travel agency looking for a reliable partner for Umrah and
-              travel arrangements? Join our B2B network and access professional assistance for
-              pilgrimage and travel services.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#F8FAFC]/90 pt-2">
-              {[
-                'Umrah Package Coordination',
-                'Visa Processing Assistance',
-                'Makkah & Madinah Hotel Reservations',
-                'International Air Ticketing',
-                'Pilgrim Transportation',
-                'Dedicated Agent Support',
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#D6AD60] shrink-0" aria-hidden="true" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-3 flex flex-wrap items-center gap-3.5">
-              <Link
-                to="/b2b-partnership"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#D6AD60] text-[#0B1730] text-sm font-semibold hover:bg-[#e2be78] transition-colors whitespace-nowrap"
-              >
-                <span>Register as a Travel Partner</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-              <a
-                href={buildWhatsAppUrl(
-                  cms.contactInfo.whatsappNumbers[1].international,
-                  'Assalam-o-Alaikum, I am interested in discussing a B2B travel-agent partnership.'
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold transition-colors whitespace-nowrap"
-              >
-                <MessageCircle className="w-4 h-4 text-[#D6AD60]" aria-hidden="true" />
-                <span>Discuss B2B Partnership on WhatsApp</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 h-72 lg:h-full min-h-[280px] rounded-2xl overflow-hidden border border-white/20">
-            <SmartImage
-              src={IMAGE_PATHS.b2bOffice}
-              alt="Travel consultancy workspace supporting B2B agency partners"
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 9: CUSTOMER TESTIMONIALS */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC]">
-        <div className="max-w-[1240px] mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <p className="text-xs sm:text-sm font-semibold text-[#087A57] mb-2">
-                Client Feedback Showcase
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B1730] headline-balance">
-                What Our Customers Say
-              </h2>
-              <p className="mt-1.5 text-xs text-[#0B1730]/65">
-                Placeholder layout reserved for verified traveler and agency feedback.
-              </p>
-            </div>
-            {testimonials.length > 1 && (
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setTestimonialIndex(
-                      (prev) => (prev - 1 + testimonials.length) % testimonials.length
-                    )
-                  }
-                  aria-label="Previous testimonial"
-                  className="w-10 h-10 rounded-xl border border-[#0B1730]/15 flex items-center justify-center text-[#0B1730] hover:bg-[#0B1730]/5 cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setTestimonialIndex((prev) => (prev + 1) % testimonials.length)
-                  }
-                  aria-label="Next testimonial"
-                  className="w-10 h-10 rounded-xl border border-[#0B1730]/15 flex items-center justify-center text-[#0B1730] hover:bg-[#0B1730]/5 cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            )}
-          </div>
-
-          {activeTestimonial && (
-            <div className="rounded-3xl glass-card-light p-7 sm:p-10 max-w-4xl">
-              <div className="flex items-center gap-1 text-[#D6AD60] mb-4" aria-label={`Rating: ${activeTestimonial.rating} out of 5`}>
-                {Array.from({ length: activeTestimonial.rating }).map((_, idx) => (
-                  <Star key={idx} className="w-4 h-4 fill-current" aria-hidden="true" />
-                ))}
-              </div>
-              <blockquote className="font-display text-2xl sm:text-3xl text-[#0B1730] leading-snug">
-                &ldquo;{activeTestimonial.feedback}&rdquo;
-              </blockquote>
-              <div className="mt-6 pt-5 border-t border-[#0B1730]/10 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[#0B1730]/75">
-                <span className="font-semibold text-[#0B1730]">
-                  {activeTestimonial.customerName}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span className="inline-flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#087A57]" aria-hidden="true" />
-                  {activeTestimonial.city}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>{activeTestimonial.serviceUsed}</span>
-                {activeTestimonial.isPlaceholder && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-[#087A57] font-medium">Sample Placeholder</span>
-                  </>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* SECTION 10: FREQUENTLY ASKED QUESTIONS */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#0B1730] text-[#F8FAFC]">
-        <div className="max-w-[1000px] mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-xs sm:text-sm font-semibold text-[#D6AD60] mb-2">
-              Traveler &amp; Partner Guidance
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white headline-balance">
-              Frequently Asked Questions
-            </h2>
-          </div>
-          <FaqAccordion items={HOME_FAQS} dark />
         </div>
       </section>
 

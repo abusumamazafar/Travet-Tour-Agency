@@ -17,7 +17,7 @@ export function Footer() {
           {/* Column 1: Company */}
           <div className="lg:col-span-4 space-y-5">
             <Link to="/" className="inline-block">
-              <BrandLogo compact={false} lightText />
+              <BrandLogo compact={false} lightText size="footer" />
             </Link>
             <p className="text-sm leading-relaxed text-[#F8FAFC]/75 max-w-sm">
               {contactInfo.tagline} Dedicated guidance for Umrah packages, Hajj arrangements,
