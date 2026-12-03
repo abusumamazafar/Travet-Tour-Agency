@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>/umrah-packages</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>/hajj-services</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>/umrah-visa</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>/air-ticketing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>/hotel-reservations</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>/pilgrim-transportation</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>/b2b-partnership</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>/terms-and-conditions</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://www.karwanehermain.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.karwanehermain.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.karwanehermain.com/umrah-packages</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.karwanehermain.com/umrah-packages/economy-umrah-package</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.karwanehermain.com/umrah-packages/standard-umrah-package</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.karwanehermain.com/umrah-packages/premium-umrah-package</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.karwanehermain.com/umrah-packages/family-umrah-package</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.karwanehermain.com/hajj-services</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.karwanehermain.com/umrah-visa</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.karwanehermain.com/air-ticketing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.karwanehermain.com/hotel-reservations</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.karwanehermain.com/pilgrim-transportation</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.karwanehermain.com/b2b-partnership</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.karwanehermain.com/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.karwanehermain.com/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://www.karwanehermain.com/terms-and-conditions</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

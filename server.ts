@@ -131,18 +131,23 @@ async function startServer() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
 
-  app.get('/robots.txt', (_req, res) => {
-    const baseUrl = (process.env.APP_URL || '').replace(/\/$/, '');
-    const sitemapLine = baseUrl ? `Sitemap: ${baseUrl}/sitemap.xml` : 'Sitemap: /sitemap.xml';
+  app.get('/robots.txt', (req, res) => {
+    const envUrl = (process.env.APP_URL || '').trim();
+    const baseUrl =
+      envUrl && envUrl !== 'MY_APP_URL'
+        ? envUrl.replace(/\/$/, '')
+        : `${req.protocol}://${req.get('host') || 'www.karwanehermain.com'}`;
     res
       .type('text/plain')
-      .send(`User-agent: *\nAllow: /\nDisallow: /admin\n\n${sitemapLine}\n`);
+      .send(`User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${baseUrl}/sitemap.xml\n`);
   });
 
   app.get('/sitemap.xml', (req, res) => {
+    const envUrl = (process.env.APP_URL || '').trim();
     const origin =
-      (process.env.APP_URL || '').replace(/\/$/, '') ||
-      `${req.protocol}://${req.get('host') || 'localhost:3000'}`;
+      envUrl && envUrl !== 'MY_APP_URL'
+        ? envUrl.replace(/\/$/, '')
+        : `${req.protocol}://${req.get('host') || 'www.karwanehermain.com'}`;
     const routes = [
       '/',
       '/about',
