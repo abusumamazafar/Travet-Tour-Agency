@@ -125,7 +125,7 @@
           "Customized Umrah Arrangements"
         ],
         "ctaLabel": "Explore Umrah Packages",
-        "imageUrl": "/src/assets/images/hero_masjid_haram_1796314101284.jpg",
+        "imageUrl": "/src/assets/images/illus_umrah_journey_1796380169655.jpg",
         "whatsappMessage": "Assalam-o-Alaikum, I want information about your Umrah packages."
       },
       {
@@ -142,7 +142,7 @@
           "Transportation Assistance"
         ],
         "ctaLabel": "Explore Hajj Services",
-        "imageUrl": "/src/assets/images/sunset_haram_cta_1796314102227.jpg",
+        "imageUrl": "/src/assets/images/illus_hajj_pilgrimage_1796380170034.jpg",
         "whatsappMessage": "Assalam-o-Alaikum, I would like guidance regarding your Hajj travel services."
       },
       {
@@ -159,7 +159,7 @@
           "Travel Documentation Support"
         ],
         "ctaLabel": "Apply for Umrah Visa",
-        "imageUrl": "vector-visa",
+        "imageUrl": "/src/assets/images/illus_visa_passport_1796380170109.jpg",
         "whatsappMessage": "Assalam-o-Alaikum, I need assistance with an Umrah visa."
       },
       {
@@ -176,7 +176,7 @@
           "Flight Changes Assistance"
         ],
         "ctaLabel": "Request Flight Quote",
-        "imageUrl": "vector-flights",
+        "imageUrl": "/src/assets/images/illus_air_ticketing_1796380170952.jpg",
         "whatsappMessage": "Assalam-o-Alaikum, I would like to request an international or domestic flight quote."
       },
       {
@@ -193,7 +193,7 @@
           "Family and Group Accommodation"
         ],
         "ctaLabel": "Find Hotels",
-        "imageUrl": "/src/assets/images/makkah_luxury_hotel_1796314102091.jpg",
+        "imageUrl": "/src/assets/images/illus_hotels_haramain_1796380170718.jpg",
         "whatsappMessage": "Assalam-o-Alaikum, I want to inquire about hotel reservations in Makkah and Madinah."
       },
       {
@@ -211,7 +211,7 @@
           "Ziyarat Transportation"
         ],
         "ctaLabel": "Book Transportation",
-        "imageUrl": "/src/assets/images/pilgrim_transport_fleet_1796314102706.jpg",
+        "imageUrl": "/src/assets/images/illus_b2b_transport_1796380171259.jpg",
         "whatsappMessage": "Assalam-o-Alaikum, I want to arrange pilgrim transportation between airports and the Holy Cities."
       },
       {
@@ -230,7 +230,7 @@
           "Dedicated Business Assistance"
         ],
         "ctaLabel": "Become Our B2B Partner",
-        "imageUrl": "/src/assets/images/travel_agency_b2b_1796314103559.jpg",
+        "imageUrl": "/src/assets/images/illus_b2b_transport_1796380171259.jpg",
         "whatsappMessage": "Assalam-o-Alaikum, I am interested in B2B travel-agent partnership."
       }
     ],

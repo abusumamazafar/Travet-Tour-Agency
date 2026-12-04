@@ -1,7 +1,8 @@
-import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Check, Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { PageHero } from '../components/PageHero.tsx';
 import { SeoHead } from '../components/SeoHead.tsx';
 import { ServiceInquiryForm } from '../components/ServiceInquiryForm.tsx';
+import { SmartImage } from '../components/SmartImage.tsx';
 import { useCms } from '../context/CmsContext.tsx';
 import { IMAGE_PATHS } from '../data/defaultCms.ts';
 
@@ -138,7 +139,38 @@ export function ContactPage() {
             ))}
           </div>
 
-          <div className="lg:col-span-7 lg:sticky lg:top-24">
+          <div className="lg:col-span-7 space-y-8 lg:sticky lg:top-24">
+            <div className="rounded-3xl glass-card-light p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div className="md:col-span-5 rounded-2xl overflow-hidden">
+                <SmartImage
+                  src={IMAGE_PATHS.illusB2bTransport}
+                  alt="Editorial illustration of travel consultation desk and Haramain fleet coordination"
+                  className="w-full h-48 object-cover"
+                />
+              </div>
+              <div className="md:col-span-7 space-y-3">
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#087A57]">
+                  <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Before You Visit or Call</span>
+                </div>
+                <h2 className="font-display text-2xl font-semibold text-[#0B1730]">
+                  Prepare for a Fast, Clear Consultation
+                </h2>
+                <ul className="space-y-1.5 text-xs sm:text-sm text-[#0B1730]/80">
+                  {[
+                    'Keep passport copies or validity dates handy for each traveler',
+                    'Share approximate departure window and preferred airport',
+                    'Specify Double, Triple, Quad, or elderly-friendly room needs',
+                  ].map((tip) => (
+                    <li key={tip} className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-[#087A57] mt-0.5 shrink-0" aria-hidden="true" />
+                      <span>{tip}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
             <ServiceInquiryForm
               inquiryType="contact"
               serviceName="General Travel & Pilgrimage Consultation"

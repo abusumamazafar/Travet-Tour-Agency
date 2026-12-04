@@ -189,6 +189,73 @@ export function UmrahPackagesPage() {
             ))}
           </div>
 
+          <div className="mt-16 rounded-3xl bg-gradient-to-br from-[#0B1730] to-[#064E3B] text-[#F8FAFC] p-7 sm:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <p className="text-xs font-semibold text-[#D6AD60]">Itinerary Walkthrough</p>
+                <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white headline-balance">
+                  How a Typical Umrah Journey Flows
+                </h2>
+                <p className="text-sm text-[#F8FAFC]/80 leading-relaxed">
+                  Every traveler can customize night splits, arrival airports, and room configurations
+                  (Double, Triple, Quad, or Family Suites). Here is how a smooth, balanced Umrah
+                  schedule comes together.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  {[
+                    {
+                      step: '01',
+                      title: 'Departure & Jeddah / Madinah Arrival',
+                      text: 'Airport meet-and-assist followed by direct AC coach or private family transfer to your first hotel.',
+                    },
+                    {
+                      step: '02',
+                      title: 'First Holy City Stay & Worship',
+                      text: 'Settle comfortably near the Haramain with guidance on prayer timings, Zamzam access, and nearby dining.',
+                    },
+                    {
+                      step: '03',
+                      title: 'Guided Ziyarat & Inter-City Travel',
+                      text: 'Visit historic sites in Makkah & Madinah and travel smoothly via the Hijrah highway or Haramain rail.',
+                    },
+                    {
+                      step: '04',
+                      title: 'Second Holy City & Return Home',
+                      text: 'Complete your second stay before scheduled airport drop-off aligned with your return flight.',
+                    },
+                  ].map((phase) => (
+                    <div key={phase.step} className="rounded-2xl glass-panel-dark p-4 space-y-1.5">
+                      <p className="font-mono-tabular text-xs font-semibold text-[#D6AD60]">
+                        Stage {phase.step}
+                      </p>
+                      <h3 className="font-display text-lg font-semibold text-white">
+                        {phase.title}
+                      </h3>
+                      <p className="text-xs text-[#F8FAFC]/75 leading-relaxed">{phase.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 grid grid-cols-1 gap-4">
+                <div className="rounded-2xl overflow-hidden border border-white/20">
+                  <SmartImage
+                    src={IMAGE_PATHS.illusUmrah}
+                    alt="Editorial illustration of Masjid al-Haram courtyard and Kaaba"
+                    className="w-full h-52 object-cover"
+                  />
+                </div>
+                <div className="rounded-2xl overflow-hidden border border-white/20">
+                  <SmartImage
+                    src={IMAGE_PATHS.illusHotels}
+                    alt="Editorial illustration of a comfortable Haramain hotel room"
+                    className="w-full h-48 object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-6 space-y-6">
               <div>

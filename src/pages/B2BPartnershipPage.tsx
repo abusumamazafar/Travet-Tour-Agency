@@ -1,8 +1,19 @@
 import { useState, type FormEvent } from 'react';
-import { Briefcase, Check, CheckCircle2, MessageCircle, Send } from 'lucide-react';
+import {
+  ArrowRight,
+  Briefcase,
+  Building2,
+  Check,
+  CheckCircle2,
+  FileCheck2,
+  Globe2,
+  Headphones,
+  MessageCircle,
+  Send,
+} from 'lucide-react';
 import { FaqAccordion } from '../components/FaqAccordion.tsx';
-import { PageHero } from '../components/PageHero.tsx';
 import { SeoHead } from '../components/SeoHead.tsx';
+import { SmartImage } from '../components/SmartImage.tsx';
 import { useCms } from '../context/CmsContext.tsx';
 import { IMAGE_PATHS } from '../data/defaultCms.ts';
 
@@ -13,6 +24,54 @@ const B2B_SERVICE_OPTIONS = [
   'International & Domestic Air Ticketing',
   'Pilgrim Ground Transportation',
   'Group & Family Custom Itineraries',
+];
+
+const B2B_ONBOARDING_STEPS = [
+  {
+    step: '01',
+    title: 'Submit Agency Profile',
+    detail:
+      'Complete the B2B registration form with your agency name, city, license reference (if applicable), and core service needs.',
+  },
+  {
+    step: '02',
+    title: 'Verification & Intro Call',
+    detail:
+      'Our B2B coordination desk connects via phone or WhatsApp to confirm your booking workflow and seasonal volumes.',
+  },
+  {
+    step: '03',
+    title: 'Access Hotel & Package Desk',
+    detail:
+      'Receive direct quote support for Makkah & Madinah room blocks, visa files, airline seats, and ground transport.',
+  },
+  {
+    step: '04',
+    title: 'Dedicated Group Support',
+    detail:
+      'Coordinate multi-family departures, Ziyarat fleets, and last-minute schedule updates with one responsive team.',
+  },
+];
+
+const B2B_SUPPORT_PILLARS = [
+  {
+    icon: Building2,
+    title: 'Verified Makkah & Madinah Inventory',
+    detail:
+      'Clear walking-distance details, shuttle clarity, and quad/triple/double room allocations suited for Pakistani pilgrim groups.',
+  },
+  {
+    icon: FileCheck2,
+    title: 'Clean Visa File Review',
+    detail:
+      'Pre-submission document checks to prevent spelling mismatches, passport validity surprises, and avoidable delays.',
+  },
+  {
+    icon: Headphones,
+    title: 'Direct Advisor Escalation',
+    detail:
+      'Speak directly with experienced coordinators in Lahore and Depalpur instead of waiting in automated ticket queues.',
+  },
 ];
 
 const B2B_FAQS = [
@@ -133,16 +192,141 @@ export function B2BPartnershipPage() {
         canonicalPath="/b2b-partnership"
       />
 
-      <PageHero
-        kicker="B2B Travel Agent Network · Pakistan"
-        title="Grow Your Travel Business with Karwan e Hermain"
-        description="Join our B2B partner network for dependable Umrah package coordination, visa processing assistance, Makkah & Madinah hotel reservations, air ticketing, and ground transport."
-        imageUrl={IMAGE_PATHS.b2bOffice}
-        imageAlt="Modern travel agency partnership workspace"
-        whatsappMessage="Assalam-o-Alaikum, I am interested in B2B travel-agent partnership."
-      />
+      {/* CLEAN GRADIENT B2B HERO WITH FOREGROUND REFERENCE LOGO & ILLUSTRATION (NO BACKGROUND IMAGE) */}
+      <section className="relative pt-32 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-br from-[#064E3B] via-[#083B3A] to-[#0B1730] text-[#F8FAFC]">
+        <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 rounded-3xl glass-panel-dark p-7 sm:p-10 space-y-5">
+            <p className="text-xs sm:text-sm font-medium text-[#D6AD60]">
+              B2B Travel Agent Network · Pakistan
+            </p>
+            <h1 className="font-display text-4xl sm:text-5xl font-semibold text-white leading-[1.1] headline-balance">
+              Grow Your Travel Business with Karwan e Hermain
+            </h1>
+            <p className="text-sm sm:text-base leading-relaxed text-[#F8FAFC]/88">
+              Partner with a dedicated pilgrimage and travel coordination team for reliable Umrah
+              package arrangements, visa documentation review, Makkah &amp; Madinah hotel bookings,
+              air ticketing, and Haramain ground transport.
+            </p>
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <a
+                href="#b2b-registration-form"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D6AD60] text-[#0B1730] text-sm font-semibold hover:bg-[#e2be78] transition-colors whitespace-nowrap"
+              >
+                <span>Register as B2B Partner</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+              <a
+                href={buildWhatsAppUrl(
+                  cms.contactInfo.whatsappNumbers[1].international,
+                  'Assalam-o-Alaikum, I am interested in B2B travel-agent partnership.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold transition-colors whitespace-nowrap"
+              >
+                <MessageCircle className="w-4 h-4 text-[#D6AD60]" aria-hidden="true" />
+                <span>WhatsApp B2B Desk</span>
+              </a>
+            </div>
+          </div>
 
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC]">
+          <div className="lg:col-span-5">
+            <div className="rounded-3xl glass-panel-dark p-6 sm:p-7 space-y-5">
+              <div className="flex items-center gap-4">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white/95 p-3 ring-2 ring-[#D6AD60]/80 shadow-xl shrink-0 flex items-center justify-center">
+                  <img
+                    src="/assets/aistudio/12_475a68ff.png"
+                    alt="Karwan e Hermain Travels & Tours Reference Emblem"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D6AD60]">
+                    <Globe2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Nationwide Agency Support</span>
+                  </div>
+                  <p className="font-display text-2xl font-semibold text-white">
+                    Lahore &amp; Depalpur Desks
+                  </p>
+                  <p className="text-xs text-[#F8FAFC]/80 leading-relaxed">
+                    Direct B2B assistance for travel agencies across Punjab, Sindh, KPK, and
+                    Islamabad.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-2xl overflow-hidden border border-white/20">
+                <SmartImage
+                  src={IMAGE_PATHS.illusB2bTransport}
+                  alt="Editorial illustration of B2B travel coordination, executive transport fleet, and pilgrim support"
+                  className="w-full h-56 object-cover"
+                />
+              </div>
+
+              <p className="text-xs text-[#F8FAFC]/80 leading-relaxed">
+                Umrah Packages · Visa Coordination · Haramain Hotels · Group Ticketing · Fleet
+                Transfers
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* B2B PARTNER ONBOARDING PROCESS & ILLUSTRATION HIGHLIGHTS */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] border-b border-[#0B1730]/10">
+        <div className="max-w-[1240px] mx-auto space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 rounded-3xl overflow-hidden glass-card-light p-2">
+              <SmartImage
+                src={IMAGE_PATHS.illusVisa}
+                alt="Illustration of passport documentation verification and visa coordination"
+                className="w-full h-64 sm:h-72 object-cover rounded-2xl"
+              />
+            </div>
+            <div className="lg:col-span-7 space-y-4">
+              <p className="text-xs font-semibold text-[#087A57]">Structured Partner Workflow</p>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B1730] headline-balance">
+                How Our B2B Agency Onboarding Works
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-[#0B1730]/80">
+                We believe travel agency partnerships thrive on clarity, timely confirmations, and
+                accountable communication. From single-family bookings to full seasonal groups, our
+                coordination desk keeps every detail organized.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                {B2B_SUPPORT_PILLARS.map((pillar) => {
+                  const Icon = pillar.icon;
+                  return (
+                    <div key={pillar.title} className="rounded-2xl glass-card-light p-4 space-y-2">
+                      <Icon className="w-5 h-5 text-[#064E3B]" aria-hidden="true" />
+                      <h3 className="font-display text-lg font-semibold text-[#0B1730]">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-xs leading-relaxed text-[#0B1730]/75">{pillar.detail}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {B2B_ONBOARDING_STEPS.map((item) => (
+              <div key={item.step} className="rounded-2xl glass-card-light p-6 space-y-2.5">
+                <div className="w-10 h-10 rounded-xl bg-[#064E3B] text-[#D6AD60] font-mono-tabular text-sm font-semibold flex items-center justify-center">
+                  {item.step}
+                </div>
+                <h3 className="font-display text-xl font-semibold text-[#0B1730]">{item.title}</h3>
+                <p className="text-xs sm:text-sm leading-relaxed text-[#0B1730]/75">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="b2b-registration-form" className="py-16 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC]">
         <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-8">
             <div className="rounded-3xl bg-gradient-to-br from-[#064E3B] to-[#0B1730] text-[#F8FAFC] p-7 sm:p-8 space-y-5">

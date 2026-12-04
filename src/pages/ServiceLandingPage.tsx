@@ -4,6 +4,7 @@ import { FaqAccordion } from '../components/FaqAccordion.tsx';
 import { PageHero } from '../components/PageHero.tsx';
 import { SeoHead } from '../components/SeoHead.tsx';
 import { ServiceInquiryForm } from '../components/ServiceInquiryForm.tsx';
+import { SmartImage } from '../components/SmartImage.tsx';
 import { useCms } from '../context/CmsContext.tsx';
 import { SERVICE_PAGE_CONFIGS } from '../data/servicePages.ts';
 
@@ -71,6 +72,45 @@ export function ServiceLandingPage({ serviceSlug }: ServiceLandingPageProps) {
                   {paragraph}
                 </p>
               ))}
+            </div>
+
+            <div className="rounded-3xl glass-card-light p-4 sm:p-5 space-y-3">
+              <div className="rounded-2xl overflow-hidden">
+                <SmartImage
+                  src={config.illustrationUrl}
+                  alt={config.illustrationAlt}
+                  className="w-full h-64 sm:h-72 object-cover"
+                />
+              </div>
+              <p className="text-xs sm:text-sm font-medium text-[#064E3B] px-1">
+                {config.illustrationCaption}
+              </p>
+            </div>
+
+            <div className="space-y-5">
+              <div>
+                <h3 className="font-display text-2xl font-semibold text-[#0B1730]">
+                  {config.highlightsTitle}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#0B1730]/75 mt-1">
+                  {config.highlightsSubtitle}
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {config.highlightsSteps.map((item) => (
+                  <div key={item.step} className="rounded-2xl glass-card-light p-5 space-y-2">
+                    <div className="w-9 h-9 rounded-lg bg-[#064E3B] text-[#D6AD60] font-mono-tabular text-xs font-semibold flex items-center justify-center">
+                      {item.step}
+                    </div>
+                    <h4 className="font-display text-xl font-semibold text-[#0B1730]">
+                      {item.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm leading-relaxed text-[#0B1730]/75">
+                      {item.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="space-y-5">

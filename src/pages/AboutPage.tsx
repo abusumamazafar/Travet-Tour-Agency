@@ -65,12 +65,62 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-3xl overflow-hidden min-h-[320px]">
-            <SmartImage
-              src={IMAGE_PATHS.makkahHotel}
-              alt="Hospitality and travel planning experience"
-              className="w-full h-full lg:h-full object-cover"
-            />
+          <div className="lg:col-span-5 space-y-5">
+            <div className="rounded-3xl overflow-hidden glass-card-light p-2">
+              <SmartImage
+                src={IMAGE_PATHS.illusUmrah}
+                alt="Editorial illustration of pilgrims walking calmly toward Masjid al-Haram"
+                className="w-full h-64 object-cover rounded-2xl"
+              />
+            </div>
+            <div className="rounded-3xl overflow-hidden glass-card-light p-2">
+              <SmartImage
+                src={IMAGE_PATHS.illusHotels}
+                alt="Editorial illustration of Haramain hospitality and comfort"
+                className="w-full h-52 object-cover rounded-2xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] border-t border-[#0B1730]/10">
+        <div className="max-w-[1240px] mx-auto space-y-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold text-[#087A57] mb-1">Our Service Journey</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B1730]">
+              Three Stages of Pilgrim Care
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                stage: '01',
+                title: 'Pre-Departure Preparation',
+                detail:
+                  'Clear visa document verification, honest hotel distance explanations, and practical Ihram & packing checklists before you travel.',
+              },
+              {
+                stage: '02',
+                title: 'Makkah & Madinah Coordination',
+                detail:
+                  'Aligned airport pickups, smooth hotel check-in details, inter-city transfers, and optional Ziyarat transport across the Holy Cities.',
+              },
+              {
+                stage: '03',
+                title: 'Return & Ongoing Support',
+                detail:
+                  'Flight reconfirmation reminders, luggage & Zamzam rules clarity, and responsive advisor assistance until you arrive home safely.',
+              },
+            ].map((item) => (
+              <div key={item.stage} className="rounded-2xl glass-card-light p-6 space-y-2.5">
+                <div className="w-10 h-10 rounded-xl bg-[#064E3B] text-[#D6AD60] font-mono-tabular text-sm font-semibold flex items-center justify-center">
+                  {item.stage}
+                </div>
+                <h3 className="font-display text-2xl font-semibold text-[#0B1730]">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-[#0B1730]/75">{item.detail}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

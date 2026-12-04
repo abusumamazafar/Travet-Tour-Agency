@@ -3,7 +3,9 @@ import { ArrowLeft, Bus, Check, FileCheck2, Hotel, MessageCircle, Plane } from '
 import { PageHero } from '../components/PageHero.tsx';
 import { SeoHead } from '../components/SeoHead.tsx';
 import { ServiceInquiryForm } from '../components/ServiceInquiryForm.tsx';
+import { SmartImage } from '../components/SmartImage.tsx';
 import { useCms } from '../context/CmsContext.tsx';
+import { IMAGE_PATHS } from '../data/defaultCms.ts';
 
 export function PackageDetailPage() {
   const { slug } = useParams();
@@ -112,6 +114,28 @@ export function PackageDetailPage() {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="rounded-2xl bg-[#0B1730] text-[#F8FAFC] p-5 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                  <div className="sm:col-span-5 rounded-xl overflow-hidden">
+                    <SmartImage
+                      src={IMAGE_PATHS.illusUmrah}
+                      alt="Illustration of Umrah journey preparation and Sacred Mosque arrival"
+                      className="w-full h-40 object-cover"
+                    />
+                  </div>
+                  <div className="sm:col-span-7 space-y-2">
+                    <p className="text-xs font-semibold text-[#D6AD60]">
+                      Tailor This Template to Your Family
+                    </p>
+                    <h3 className="font-display text-xl font-semibold text-white">
+                      Room Sharing, Night Splits &amp; Departure Cities
+                    </h3>
+                    <p className="text-xs text-[#F8FAFC]/80 leading-relaxed">
+                      Every package template can be customized for Double, Triple, Quad, or adjoining
+                      family rooms departing from Lahore, Islamabad, Karachi, Multan, or Sialkot.
+                    </p>
+                  </div>
                 </div>
 
                 <p className="text-xs text-[#0B1730]/65 pt-4 border-t border-[#0B1730]/10">

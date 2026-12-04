@@ -12,6 +12,12 @@ export interface ServicePageConfig {
   heroDescription: string;
   heroImage: string;
   heroImageAlt: string;
+  illustrationUrl: string;
+  illustrationAlt: string;
+  illustrationCaption: string;
+  highlightsTitle: string;
+  highlightsSubtitle: string;
+  highlightsSteps: { step: string; title: string; detail: string }[];
   whatsappMessage: string;
   overviewTitle: string;
   overviewParagraphs: string[];
@@ -36,6 +42,33 @@ export const SERVICE_PAGE_CONFIGS: Record<string, ServicePageConfig> = {
       'Receive structured travel consultation, documentation assistance, flight scheduling, and accommodation coordination as you prepare for Hajj from Pakistan.',
     heroImage: IMAGE_PATHS.sunsetHaram,
     heroImageAlt: 'Masjid al-Haram in Makkah illuminated at golden sunset',
+    illustrationUrl: IMAGE_PATHS.illusHajj,
+    illustrationAlt: 'Editorial illustration of the white tents of Mina and pilgrims on their Hajj journey at dawn',
+    illustrationCaption: 'Structured preparation for Mina, Arafat, Muzdalifah, and Makkah & Madinah stays.',
+    highlightsTitle: 'Stages of Hajj Preparation',
+    highlightsSubtitle: 'How our advisors help families and elders prepare methodically months before departure.',
+    highlightsSteps: [
+      {
+        step: '01',
+        title: 'Document Audit & Mahram Guidance',
+        detail: 'Early verification of passports, CNIC records, family relationships, and ministry portal details.',
+      },
+      {
+        step: '02',
+        title: 'Flight & Baggage Coordination',
+        detail: 'Practical departure alignment from Lahore, Islamabad, Karachi, and regional Pakistani hubs.',
+      },
+      {
+        step: '03',
+        title: 'Makkah & Madinah Stay Briefing',
+        detail: 'Clear walkthrough of hotel zones, shuttle routes, and elderly mobility arrangements prior to travel.',
+      },
+      {
+        step: '04',
+        title: 'Pre-Departure Readiness',
+        detail: 'Practical guidance on Ihram packing, essential medications, and itinerary timelines.',
+      },
+    ],
     whatsappMessage:
       'Assalam-o-Alaikum, I would like consultation regarding your Hajj travel services.',
     overviewTitle: 'Organized Preparation for a Blessed Obligation',
@@ -104,6 +137,33 @@ export const SERVICE_PAGE_CONFIGS: Record<string, ServicePageConfig> = {
       'Avoid paperwork delays with thorough document checks, accurate application submission support, and timely status updates from our Lahore and Depalpur desks.',
     heroImage: IMAGE_PATHS.heroHaram,
     heroImageAlt: 'Masjid al-Haram courtyard in Makkah at dusk',
+    illustrationUrl: IMAGE_PATHS.illusVisa,
+    illustrationAlt: 'Editorial illustration of emerald passport, verified visa seal, and travel itinerary documents',
+    illustrationCaption: 'Pre-checked passport, family registration, and accommodation alignment before submission.',
+    highlightsTitle: 'Umrah Visa Processing Flow',
+    highlightsSubtitle: 'Four transparent checkpoints managed by our documentation team from intake to approval.',
+    highlightsSteps: [
+      {
+        step: '01',
+        title: 'Passport & Identity Review',
+        detail: 'Verify machine-readable passport validity, clear biodata scans, and CNIC/FRC alignment.',
+      },
+      {
+        step: '02',
+        title: 'Hotel & Itinerary Pairing',
+        detail: 'Align accommodation confirmations and travel dates with current Saudi Umrah entry guidelines.',
+      },
+      {
+        step: '03',
+        title: 'Portal Filing & Insurance',
+        detail: 'Accurate electronic submission with required pilgrim health coverage included.',
+      },
+      {
+        step: '04',
+        title: 'Digital E-Visa Delivery',
+        detail: 'Receive verified digital copies via WhatsApp and email along with departure briefing.',
+      },
+    ],
     whatsappMessage: 'Assalam-o-Alaikum, I need assistance with an Umrah visa application.',
     overviewTitle: 'Streamlined Travel Paperwork Without Guesswork',
     overviewParagraphs: [
@@ -171,6 +231,33 @@ export const SERVICE_PAGE_CONFIGS: Record<string, ServicePageConfig> = {
       'Compare practical flight routings, baggage allowances, and flexible return options for individuals, families, and groups departing from Pakistan.',
     heroImage: IMAGE_PATHS.transportFleet,
     heroImageAlt: 'Executive ground and airport transfer vehicles ready for departing travelers',
+    illustrationUrl: IMAGE_PATHS.illusAir,
+    illustrationAlt: 'Editorial illustration of an airliner ascending along a golden route toward the Haramain',
+    illustrationCaption: 'Direct and open-jaw routings from Lahore, Islamabad, Karachi, Multan, and Sialkot.',
+    highlightsTitle: 'Smart Flight Planning Highlights',
+    highlightsSubtitle: 'Practical routing checks our ticketing desk performs before you confirm any seat.',
+    highlightsSteps: [
+      {
+        step: '01',
+        title: 'Open-Jaw Pilgrimage Routes',
+        detail: 'Arrive in Jeddah and fly home from Madinah (or vice versa) to save an entire highway return trip.',
+      },
+      {
+        step: '02',
+        title: 'Baggage & Zamzam Rules',
+        detail: 'Verify checked luggage weight allowances and airline Zamzam policies upfront.',
+      },
+      {
+        step: '03',
+        title: 'Group & Family Seating',
+        detail: 'Coordinate adjacent seating and elderly wheelchair requests on carrier portals.',
+      },
+      {
+        step: '04',
+        title: 'Fare Rule Clarity',
+        detail: 'Understand date-change and refund conditions transparently before ticket issuance.',
+      },
+    ],
     whatsappMessage:
       'Assalam-o-Alaikum, I would like to request an international or domestic flight quote.',
     overviewTitle: 'Well-Planned Flight Connections from Pakistan to the World',
@@ -239,6 +326,33 @@ export const SERVICE_PAGE_CONFIGS: Record<string, ServicePageConfig> = {
       'Select accommodation in Makkah and Madinah aligned with your walking comfort, family room requirements, and budget—from shuttle-served stays to frontline Haram views.',
     heroImage: IMAGE_PATHS.makkahHotel,
     heroImageAlt: 'Luxury hotel suite overlooking Masjid al-Haram in Makkah',
+    illustrationUrl: IMAGE_PATHS.illusHotels,
+    illustrationAlt: 'Editorial illustration of an inviting Haramain hospitality suite overlooking mosque minarets at sunrise',
+    illustrationCaption: 'Honest walking-distance guidance across Ajyad, Ibrahim Al Khalil, Jabal Omar, and Markazia.',
+    highlightsTitle: 'Haramain Stay Zones Explained',
+    highlightsSubtitle: 'Selecting the right district ensures peaceful rest between prayers for families and elders.',
+    highlightsSteps: [
+      {
+        step: '01',
+        title: 'Makkah Frontline & Clock Tower',
+        detail: 'Step straight onto the Masjid al-Haram courtyard—ideal for families with seniors or short stays.',
+      },
+      {
+        step: '02',
+        title: 'Ajyad, Jabal Omar & Ibrahim Al Khalil',
+        detail: 'Balanced 3-star to 5-star properties offering straightforward walking paths or 24-hour shuttle buses.',
+      },
+      {
+        step: '03',
+        title: 'Madinah Markazia Central Area',
+        detail: 'Level, shaded pedestrian courtyards close to Ladies and Gents entrances of Masjid an-Nabawi.',
+      },
+      {
+        step: '04',
+        title: 'Quad, Triple & Suite Layouts',
+        detail: 'Right-sized room assignments so grandparents, parents, and children rest comfortably together.',
+      },
+    ],
     whatsappMessage:
       'Assalam-o-Alaikum, I want to inquire about hotel reservations in Makkah and Madinah.',
     overviewTitle: 'Accommodation Chosen Around Your Daily Worship & Rest',
@@ -307,6 +421,33 @@ export const SERVICE_PAGE_CONFIGS: Record<string, ServicePageConfig> = {
       'Travel smoothly between Jeddah or Madinah airports, your hotels, and sacred Ziyarat landmarks in air-conditioned private vehicles or organized group coaches.',
     heroImage: IMAGE_PATHS.transportFleet,
     heroImageAlt: 'Modern white executive passenger van and tour coach in sunny Saudi boulevard',
+    illustrationUrl: IMAGE_PATHS.illusB2bTransport,
+    illustrationAlt: 'Editorial illustration of modern pilgrim tour coach and executive family van along a palm boulevard',
+    illustrationCaption: 'Door-to-door sedans, GMCs, family vans, and air-conditioned group coaches.',
+    highlightsTitle: 'Popular Pilgrim Transfer Corridors',
+    highlightsSubtitle: 'Coordinated pickup schedules matched to your flight landing and hotel check-in times.',
+    highlightsSteps: [
+      {
+        step: '01',
+        title: 'Jeddah Airport ↔ Makkah Hotels',
+        detail: 'Meet-and-greet arrival transfers straight to your hotel lobby without waiting in taxi queues.',
+      },
+      {
+        step: '02',
+        title: 'Makkah ↔ Madinah Hijrah Highway',
+        detail: 'Comfortable inter-city travel in private SUVs, Toyota Hiace vans, or Haramain rail station transfers.',
+      },
+      {
+        step: '03',
+        title: 'Makkah Ziyarat Circuit',
+        detail: 'Guided visits covering Jabal al-Nour, Jabal Thawr, Mina, Arafat, and Muzdalifah.',
+      },
+      {
+        step: '04',
+        title: 'Madinah Ziyarat Circuit',
+        detail: 'Peaceful stops at Masjid Quba, Mount Uhud, Masjid al-Qiblatain, and Seven Mosques.',
+      },
+    ],
     whatsappMessage:
       'Assalam-o-Alaikum, I want to arrange pilgrim transportation between airports and the Holy Cities.',
     overviewTitle: 'Punctual, Comfortable Ground Mobility for Every Group Size',

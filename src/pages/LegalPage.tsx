@@ -1,5 +1,7 @@
+import { ShieldCheck } from 'lucide-react';
 import { PageHero } from '../components/PageHero.tsx';
 import { SeoHead } from '../components/SeoHead.tsx';
+import { SmartImage } from '../components/SmartImage.tsx';
 import { IMAGE_PATHS } from '../data/defaultCms.ts';
 
 interface LegalPageProps {
@@ -39,7 +41,34 @@ export function LegalPage({ mode }: LegalPageProps) {
       />
 
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC]">
-        <div className="max-w-4xl mx-auto rounded-3xl glass-card-light p-7 sm:p-11 space-y-6 text-sm sm:text-[15px] leading-relaxed text-[#0B1730]/85">
+        <div className="max-w-4xl mx-auto space-y-8">
+          <div className="rounded-3xl glass-card-light p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div className="md:col-span-5 rounded-2xl overflow-hidden">
+              <SmartImage
+                src={IMAGE_PATHS.illusVisa}
+                alt="Editorial illustration of verified travel documentation and passport care"
+                className="w-full h-44 object-cover"
+              />
+            </div>
+            <div className="md:col-span-7 space-y-2">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#087A57]">
+                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                <span>Traveler Clarity &amp; Governance</span>
+              </div>
+              <h2 className="font-display text-2xl font-semibold text-[#0B1730]">
+                {isPrivacy
+                  ? 'Committed to Responsible Handling of Your Travel Records'
+                  : 'Transparent Booking Policies & Written Confirmations'}
+              </h2>
+              <p className="text-xs sm:text-sm leading-relaxed text-[#0B1730]/75">
+                {isPrivacy
+                  ? 'Passport details, family certificates, and inquiry notes are collected exclusively to prepare accurate quotes, visa files, and confirmed travel arrangements.'
+                  : 'All online package templates are customizable frameworks. Final hotel properties, flight itineraries, and fare conditions are confirmed in writing prior to payment.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-3xl glass-card-light p-7 sm:p-11 space-y-6 text-sm sm:text-[15px] leading-relaxed text-[#0B1730]/85">
           {isPrivacy ? (
             <>
               <div>
@@ -152,6 +181,7 @@ export function LegalPage({ mode }: LegalPageProps) {
               </div>
             </>
           )}
+          </div>
         </div>
       </section>
     </main>

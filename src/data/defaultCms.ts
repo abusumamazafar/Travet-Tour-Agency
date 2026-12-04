@@ -7,6 +7,12 @@ export const IMAGE_PATHS = {
   makkahHotel: '/src/assets/images/makkah_luxury_hotel_1796314102091.jpg',
   transportFleet: '/src/assets/images/pilgrim_transport_fleet_1796314102706.jpg',
   b2bOffice: '/src/assets/images/travel_agency_b2b_1796314103559.jpg',
+  illusUmrah: '/src/assets/images/illus_umrah_journey_1796380169655.jpg',
+  illusHajj: '/src/assets/images/illus_hajj_pilgrimage_1796380170034.jpg',
+  illusVisa: '/src/assets/images/illus_visa_passport_1796380170109.jpg',
+  illusAir: '/src/assets/images/illus_air_ticketing_1796380170952.jpg',
+  illusHotels: '/src/assets/images/illus_hotels_haramain_1796380170718.jpg',
+  illusB2bTransport: '/src/assets/images/illus_b2b_transport_1796380171259.jpg',
 } as const;
 
 export const DEFAULT_CMS_CONTENT: PublicCmsContent = {
@@ -140,7 +146,7 @@ export const DEFAULT_CMS_CONTENT: PublicCmsContent = {
         'Customized Umrah Arrangements',
       ],
       ctaLabel: 'Explore Umrah Packages',
-      imageUrl: IMAGE_PATHS.heroHaram,
+      imageUrl: IMAGE_PATHS.illusUmrah,
       whatsappMessage: 'Assalam-o-Alaikum, I want information about your Umrah packages.',
     },
     {
@@ -158,7 +164,7 @@ export const DEFAULT_CMS_CONTENT: PublicCmsContent = {
         'Transportation Assistance',
       ],
       ctaLabel: 'Explore Hajj Services',
-      imageUrl: IMAGE_PATHS.sunsetHaram,
+      imageUrl: IMAGE_PATHS.illusHajj,
       whatsappMessage: 'Assalam-o-Alaikum, I would like guidance regarding your Hajj travel services.',
     },
     {
@@ -176,7 +182,7 @@ export const DEFAULT_CMS_CONTENT: PublicCmsContent = {
         'Travel Documentation Support',
       ],
       ctaLabel: 'Apply for Umrah Visa',
-      imageUrl: 'vector-visa',
+      imageUrl: IMAGE_PATHS.illusVisa,
       whatsappMessage: 'Assalam-o-Alaikum, I need assistance with an Umrah visa.',
     },
     {
@@ -194,7 +200,7 @@ export const DEFAULT_CMS_CONTENT: PublicCmsContent = {
         'Flight Changes Assistance',
       ],
       ctaLabel: 'Request Flight Quote',
-      imageUrl: 'vector-flights',
+      imageUrl: IMAGE_PATHS.illusAir,
       whatsappMessage: 'Assalam-o-Alaikum, I would like to request an international or domestic flight quote.',
     },
     {
@@ -212,7 +218,7 @@ export const DEFAULT_CMS_CONTENT: PublicCmsContent = {
         'Family and Group Accommodation',
       ],
       ctaLabel: 'Find Hotels',
-      imageUrl: IMAGE_PATHS.makkahHotel,
+      imageUrl: IMAGE_PATHS.illusHotels,
       whatsappMessage: 'Assalam-o-Alaikum, I want to inquire about hotel reservations in Makkah and Madinah.',
     },
     {
@@ -231,7 +237,7 @@ export const DEFAULT_CMS_CONTENT: PublicCmsContent = {
         'Ziyarat Transportation',
       ],
       ctaLabel: 'Book Transportation',
-      imageUrl: IMAGE_PATHS.transportFleet,
+      imageUrl: IMAGE_PATHS.illusB2bTransport,
       whatsappMessage: 'Assalam-o-Alaikum, I want to arrange pilgrim transportation between airports and the Holy Cities.',
     },
     {
@@ -251,7 +257,7 @@ export const DEFAULT_CMS_CONTENT: PublicCmsContent = {
         'Dedicated Business Assistance',
       ],
       ctaLabel: 'Become Our B2B Partner',
-      imageUrl: IMAGE_PATHS.b2bOffice,
+      imageUrl: IMAGE_PATHS.illusB2bTransport,
       whatsappMessage: 'Assalam-o-Alaikum, I am interested in B2B travel-agent partnership.',
     },
   ],

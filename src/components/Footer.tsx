@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
-import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { BrandLogo } from './BrandLogo.tsx';
 import { useCms } from '../context/CmsContext.tsx';
 
 export function Footer() {
-  const { cms, buildWhatsAppUrl } = useCms();
+  const { cms } = useCms();
   const { contactInfo } = cms;
 
   const mapsUrl = (query: string) =>
@@ -153,29 +153,6 @@ export function Footer() {
                       className="font-mono-tabular hover:text-[#D6AD60] transition-colors"
                     >
                       {num.display}
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <MessageCircle
-                  className="w-4 h-4 text-[#D6AD60] mt-0.5 shrink-0"
-                  aria-hidden="true"
-                />
-                <div className="flex flex-wrap gap-x-4 gap-y-1">
-                  {contactInfo.whatsappNumbers.map((num) => (
-                    <a
-                      key={num.international}
-                      href={buildWhatsAppUrl(
-                        num.international,
-                        'Assalam-o-Alaikum, I would like to speak with Karwan e Hermain Travels & Tours.'
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline decoration-[#D6AD60]/50 underline-offset-4 hover:text-[#D6AD60] transition-colors"
-                    >
-                      WhatsApp {num.display}
                     </a>
                   ))}
                 </div>
