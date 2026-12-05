@@ -326,9 +326,9 @@ export const SERVICE_PAGE_CONFIGS: Record<string, ServicePageConfig> = {
       'Select accommodation in Makkah and Madinah aligned with your walking comfort, family room requirements, and budget—from shuttle-served stays to frontline Haram views.',
     heroImage: IMAGE_PATHS.makkahHotel,
     heroImageAlt: 'Luxury hotel suite overlooking Masjid al-Haram in Makkah',
-    illustrationUrl: IMAGE_PATHS.illusHotels,
-    illustrationAlt: 'Editorial illustration of an inviting Haramain hospitality suite overlooking mosque minarets at sunrise',
-    illustrationCaption: 'Honest walking-distance guidance across Ajyad, Ibrahim Al Khalil, Jabal Omar, and Markazia.',
+    illustrationUrl: '/assets/aistudio/istockphoto-950368234-612x612_f3b8ff4e.jpg',
+    illustrationAlt: 'Golden Saudi Arabia city skyline silhouette illustration for hotel reservations across Makkah, Madinah, and Riyadh',
+    illustrationCaption: 'Coordinated hotel stays across Makkah, Madinah, Riyadh, and major Saudi destinations.',
     highlightsTitle: 'Haramain Stay Zones Explained',
     highlightsSubtitle: 'Selecting the right district ensures peaceful rest between prayers for families and elders.',
     highlightsSteps: [
