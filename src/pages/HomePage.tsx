@@ -20,7 +20,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { QuickInquiryWidget } from '../components/QuickInquiryWidget.tsx';
+import { AirlinePartnersCarousel } from '../components/AirlinePartnersCarousel.tsx';
 import { SeoHead } from '../components/SeoHead.tsx';
 import { ServiceVisual } from '../components/ServiceVisual.tsx';
 import { SmartImage } from '../components/SmartImage.tsx';
@@ -184,7 +184,7 @@ export function HomePage() {
       <section
         aria-roledescription="carousel"
         aria-label="Sacred journey highlights"
-        className="relative min-h-[700px] lg:min-h-[800px] flex items-center pt-28 pb-24 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#0B1730]"
+        className="relative min-h-[680px] lg:min-h-[760px] flex items-center pt-28 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#0B1730]"
       >
         <div className="absolute inset-0">
           {HERO_SLIDES.map((slide, idx) => {
@@ -278,9 +278,6 @@ export function HomePage() {
           </motion.div>
         </div>
       </section>
-
-      {/* SECTION 2: QUICK INQUIRY / BOOKING WIDGET */}
-      <QuickInquiryWidget />
 
       {/* ALL INCLUSIVE SERVICES STRIP */}
       <section aria-labelledby="all-inclusive-heading" className="pt-16 pb-6 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC]">
@@ -438,116 +435,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 5: FEATURED UMRAH PACKAGES */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC]">
-        <div className="max-w-[1240px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <p className="text-xs sm:text-sm font-semibold text-[#087A57] mb-2">
-                Featured Umrah Arrangements
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B1730] headline-balance">
-                Explore Our Umrah Packages
-              </h2>
-              <p className="mt-2 text-xs sm:text-sm text-[#0B1730]/70">
-                Below are sample Umrah package structures. Exact hotels, flight dates, and rates
-                are finalized upon consultation based on your departure city and travel season.
-              </p>
-            </div>
-            <Link
-              to="/umrah-packages"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#087A57] transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>View All Packages</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {cms.packages.slice(0, 4).map((pkg) => (
-              <article
-                key={pkg.id}
-                className="rounded-3xl glass-card-light overflow-hidden flex flex-col"
-              >
-                <div className="relative h-56">
-                  <SmartImage
-                    src={pkg.imageUrl}
-                    alt={pkg.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#0B1730]/80 via-transparent to-transparent"
-                    aria-hidden="true"
-                  />
-                  <div className="absolute bottom-4 left-5 right-5 text-white">
-                    <p className="text-xs text-[#D6AD60] font-medium">
-                      {pkg.category} · {pkg.isSample ? 'Sample Package Template' : 'Umrah Package'}
-                    </p>
-                    <h3 className="font-display text-2xl font-semibold text-white">{pkg.title}</h3>
-                  </div>
-                </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#064E3B]">
-                      <span>{pkg.durationPlaceholder}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-mono-tabular">{pkg.pricePlaceholder}</span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#0B1730]/80 pt-2 border-t border-[#0B1730]/10">
-                      <div>
-                        <p className="font-semibold text-[#0B1730]">Makkah Accommodation</p>
-                        <p className="mt-0.5">{pkg.makkahAccommodation}</p>
-                      </div>
-                      <div>
-                        <p className="font-semibold text-[#0B1730]">Madinah Accommodation</p>
-                        <p className="mt-0.5">{pkg.madinahAccommodation}</p>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#0B1730]/80 pt-2 border-t border-[#0B1730]/10">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Plane className="w-3.5 h-3.5 text-[#087A57]" aria-hidden="true" />
-                        <span>Flight: {pkg.flightIncluded ? 'Coordinated' : 'Optional'}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Bus className="w-3.5 h-3.5 text-[#087A57]" aria-hidden="true" />
-                        <span>Transport: {pkg.transportIncluded ? 'Included' : 'Optional'}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <FileCheck2 className="w-3.5 h-3.5 text-[#087A57]" aria-hidden="true" />
-                        <span>Visa: {pkg.visaIncluded ? 'Assisted' : 'Optional'}</span>
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[#0B1730]/10">
-                    <Link
-                      to={`/umrah-packages/${pkg.slug}`}
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#064E3B] text-white text-sm font-semibold hover:bg-[#087A57] transition-colors whitespace-nowrap"
-                    >
-                      <span>View Details</span>
-                    </Link>
-                    <a
-                      href={buildWhatsAppUrl(
-                        cms.contactInfo.whatsappNumbers[0].international,
-                        `Assalam-o-Alaikum, I want details and current pricing for the ${pkg.title}.`
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#064E3B]/25 text-[#064E3B] text-sm font-semibold hover:bg-[#064E3B]/5 transition-colors whitespace-nowrap"
-                    >
-                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                      <span>WhatsApp Inquiry</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* OUR AIRLINE PARTNERS CAROUSEL */}
+      <AirlinePartnersCarousel />
 
       {/* SECTION 6: SACRED DESTINATIONS */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#0B1730] text-[#F8FAFC]">

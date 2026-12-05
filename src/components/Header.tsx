@@ -45,13 +45,6 @@ export function Header() {
   }, []);
 
   const handleBookNow = () => {
-    if (location.pathname === '/') {
-      const el = document.getElementById('quick-inquiry');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-    }
     navigate('/contact');
   };
 
