@@ -327,8 +327,8 @@ export const DEFAULT_CMS_CONTENT: PublicCmsContent = {
       lng: 73.6531,
     },
     socialLinks: {
-      facebook: '#facebook-placeholder',
-      instagram: '#instagram-placeholder',
+      facebook: 'https://www.facebook.com/Shafaathussain1963',
+      instagram: 'https://www.instagram.com/karwan_ehermain',
       linkedin: '#linkedin-placeholder',
       youtube: '#youtube-placeholder',
     },

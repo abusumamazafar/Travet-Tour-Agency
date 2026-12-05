@@ -24,42 +24,66 @@ export function Footer() {
               visa documentation, air ticketing, Makkah &amp; Madinah hotel reservations,
               pilgrim transport, and B2B agency partnerships.
             </p>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-[#F8FAFC]/70">
-              <a
-                href={contactInfo.socialLinks.facebook}
-                target={contactInfo.socialLinks.facebook.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer"
-                className="hover:text-[#D6AD60] transition-colors"
-              >
-                Facebook
-              </a>
-              <span aria-hidden="true">·</span>
-              <a
-                href={contactInfo.socialLinks.instagram}
-                target={contactInfo.socialLinks.instagram.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer"
-                className="hover:text-[#D6AD60] transition-colors"
-              >
-                Instagram
-              </a>
-              <span aria-hidden="true">·</span>
-              <a
-                href={contactInfo.socialLinks.linkedin}
-                target={contactInfo.socialLinks.linkedin.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer"
-                className="hover:text-[#D6AD60] transition-colors"
-              >
-                LinkedIn
-              </a>
-              <span aria-hidden="true">·</span>
-              <a
-                href={contactInfo.socialLinks.youtube}
-                target={contactInfo.socialLinks.youtube.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer"
-                className="hover:text-[#D6AD60] transition-colors"
-              >
-                YouTube
-              </a>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              {contactInfo.socialLinks.facebook.startsWith('http') && (
+                <a
+                  href={contactInfo.socialLinks.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-medium text-white hover:border-[#D6AD60] hover:text-[#D6AD60] transition-colors"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-4 h-4 fill-current shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.6v3h2.7v8h3.2z" />
+                  </svg>
+                  <span>Facebook</span>
+                </a>
+              )}
+              {contactInfo.socialLinks.instagram.startsWith('http') && (
+                <a
+                  href={contactInfo.socialLinks.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-medium text-white hover:border-[#D6AD60] hover:text-[#D6AD60] transition-colors"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-4 h-4 stroke-current fill-none shrink-0"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+              )}
+              {contactInfo.socialLinks.linkedin.startsWith('http') && (
+                <a
+                  href={contactInfo.socialLinks.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-medium text-white hover:border-[#D6AD60] hover:text-[#D6AD60] transition-colors"
+                >
+                  <span>LinkedIn</span>
+                </a>
+              )}
+              {contactInfo.socialLinks.youtube.startsWith('http') && (
+                <a
+                  href={contactInfo.socialLinks.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-medium text-white hover:border-[#D6AD60] hover:text-[#D6AD60] transition-colors"
+                >
+                  <span>YouTube</span>
+                </a>
+              )}
             </div>
           </div>
 

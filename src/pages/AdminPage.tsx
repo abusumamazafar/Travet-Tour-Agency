@@ -323,7 +323,7 @@ export function AdminPage() {
     'w-full rounded-xl bg-white border border-[#0B1730]/15 px-3 py-2 text-sm text-[#0B1730] focus:border-[#064E3B] focus:outline-none';
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#F8FAFC] pt-44 sm:pt-36 pb-20 px-4 sm:px-6 lg:px-8">
       <SeoHead
         title="Staff & CMS Portal | Karwan e Hermain Travels & Tours"
         description="Manage travel inquiries, B2B partner applications, Umrah packages, services, testimonials, and office contact details."

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronDown, Menu, Phone, X } from 'lucide-react';
+import { ChevronDown, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo.tsx';
 import { useCms } from '../context/CmsContext.tsx';
 
@@ -53,12 +53,53 @@ export function Header() {
 
   return (
     <header className="fixed top-2 sm:top-3 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
-      <div
-        className={`max-w-[1380px] mx-auto rounded-2xl transition-all duration-200 pointer-events-auto ${
-          scrolled ? 'glass-nav-scrolled' : 'glass-nav-hero'
-        }`}
-      >
-        <div className="h-[72px] px-4 sm:px-6 flex items-center justify-between gap-4 lg:gap-8">
+      <div className="max-w-[1380px] mx-auto space-y-2 pointer-events-auto">
+        {/* TOP CONTACT BAR ABOVE HEADER (EQUAL WIDTH) */}
+        <div
+          aria-label="Direct Contact Information"
+          className={`rounded-xl px-4 sm:px-6 py-2 transition-all duration-200 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 text-xs sm:text-[13px] text-[#F8FAFC] ${
+            scrolled ? 'glass-nav-scrolled' : 'glass-nav-hero'
+          }`}
+        >
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            {cms.contactInfo.whatsappNumbers.map((num) => (
+              <a
+                key={num.international}
+                href={`tel:+${num.international}`}
+                className="inline-flex items-center gap-1.5 font-semibold font-mono-tabular text-white hover:text-[#D6AD60] transition-colors whitespace-nowrap"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#D6AD60] shrink-0" aria-hidden="true" />
+                <span>{num.display}</span>
+              </a>
+            ))}
+            <a
+              href={`mailto:${cms.contactInfo.email}`}
+              className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#D6AD60] transition-colors whitespace-nowrap"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#D6AD60] shrink-0" aria-hidden="true" />
+              <span>{cms.contactInfo.email}</span>
+            </a>
+          </div>
+
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+              cms.contactInfo.headOffice.mapsQuery
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-medium text-[#F8FAFC]/90 hover:text-[#D6AD60] transition-colors"
+          >
+            <MapPin className="w-3.5 h-3.5 text-[#D6AD60] shrink-0" aria-hidden="true" />
+            <span>30 Davis Road, Opposite Al Malik Plaza, Lahore</span>
+          </a>
+        </div>
+
+        <div
+          className={`rounded-2xl transition-all duration-200 ${
+            scrolled ? 'glass-nav-scrolled' : 'glass-nav-hero'
+          }`}
+        >
+          <div className="h-[72px] px-4 sm:px-6 flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Single-element Brand Wordmark */}
           <Link
             to="/"
@@ -284,6 +325,7 @@ export function Header() {
             </div>
           </div>
         )}
+        </div>
       </div>
     </header>
   );

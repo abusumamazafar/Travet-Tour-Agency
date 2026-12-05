@@ -184,7 +184,7 @@ export function HomePage() {
       <section
         aria-roledescription="carousel"
         aria-label="Sacred journey highlights"
-        className="relative min-h-[680px] lg:min-h-[760px] flex items-center pt-28 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#0B1730]"
+        className="relative min-h-[700px] lg:min-h-[780px] flex items-center pt-44 sm:pt-36 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#0B1730]"
       >
         <div className="absolute inset-0">
           {HERO_SLIDES.map((slide, idx) => {

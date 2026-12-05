@@ -28,7 +28,7 @@ export function PageHero({
   const { cms, buildWhatsAppUrl } = useCms();
 
   return (
-    <section className="relative min-h-[460px] lg:min-h-[520px] flex items-end pt-28 pb-14 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#0B1730]">
+    <section className="relative min-h-[480px] lg:min-h-[540px] flex items-end pt-44 sm:pt-36 pb-14 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#0B1730]">
       <div className="absolute inset-0">
         <SmartImage
           src={imageUrl}

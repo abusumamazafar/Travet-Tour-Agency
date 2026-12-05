@@ -193,7 +193,7 @@ export function B2BPartnershipPage() {
       />
 
       {/* CLEAN GRADIENT B2B HERO WITH FOREGROUND REFERENCE LOGO & ILLUSTRATION (NO BACKGROUND IMAGE) */}
-      <section className="relative pt-32 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-br from-[#064E3B] via-[#083B3A] to-[#0B1730] text-[#F8FAFC]">
+      <section className="relative pt-44 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gradient-to-br from-[#064E3B] via-[#083B3A] to-[#0B1730] text-[#F8FAFC]">
         <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 rounded-3xl glass-panel-dark p-7 sm:p-10 space-y-5">
             <p className="text-xs sm:text-sm font-medium text-[#D6AD60]">
